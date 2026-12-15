@@ -55,8 +55,10 @@ you can also call it as `/conjecture-to-hypothesis:conjecture-to-hypothesis`.
 `~/.claude/skills/conjecture-to-hypothesis/` (all projects) or to `.claude/skills/conjecture-to-hypothesis/`
 in one project.
 
-**Claude apps (web, desktop):** zip the folder `conjecture-to-hypothesis/` (the folder with `SKILL.md` in it)
-and upload it under your skills settings.
+**Claude apps (web, desktop):** download `conjecture-to-hypothesis.skill` from the
+[latest release](https://github.com/suhailmu/conjecture-to-hypothesis-skill/releases/latest) and upload it under
+your skills settings. You can also zip the folder `conjecture-to-hypothesis/` (the folder with `SKILL.md` in it)
+and upload the zip.
 
 **Any model, through an API:** use [prompt/system-prompt.txt](prompt/system-prompt.txt) as the system prompt
 and send `Claim: <your claim>` as the user message. The prompt asks for a JSON object with the six fields above.
@@ -99,3 +101,7 @@ v1's length.
 
 `python3 -m unittest discover -s tests -v` checks that both prompt copies are byte for byte the tested prompt
 and that the skill and plugin files are valid.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
