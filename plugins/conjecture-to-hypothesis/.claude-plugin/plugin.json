@@ -1,0 +1,8 @@
+{
+  "name": "conjecture-to-hypothesis",
+  "description": "Restate an informal health claim as one faithful, scientifically testable hypothesis.",
+  "version": "0.1.0",
+  "author": {
+    "name": "suhailmu"
+  }
+}

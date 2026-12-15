@@ -1,0 +1,14 @@
+{
+  "name": "c2h",
+  "owner": {
+    "name": "suhailmu"
+  },
+  "description": "A tested skill that restates informal health claims as faithful, testable hypotheses.",
+  "plugins": [
+    {
+      "name": "conjecture-to-hypothesis",
+      "source": "./plugins/conjecture-to-hypothesis",
+      "description": "Restate an informal health claim as one faithful, scientifically testable hypothesis."
+    }
+  ]
+}
