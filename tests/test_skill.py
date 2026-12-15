@@ -14,6 +14,8 @@ NAME = "conjecture-to-hypothesis"
 SKILL_DIR = ROOT / "plugins" / NAME / "skills" / NAME
 # SHA-256 of the prompt measured in the experiments ("Fable long", 1,808 words).
 TESTED_PROMPT_SHA256 = "4e0c6945403050cb8190ace59718724290c8ff439e9329935f2703b6fd0e0a8b"
+# SHA-256 of the full GEPA prompt (v1, 7,030 words), shipped for reference only.
+FULL_PROMPT_SHA256 = "7a8620138df83d4b3b7bdaefe361b675d779eb5dbac7abe5a38c5a28ddc86a5a"
 
 
 def sha256(path: Path) -> str:
@@ -38,6 +40,15 @@ class TestPromptIsTheTestedOne(unittest.TestCase):
 
     def test_the_api_prompt_is_byte_for_byte_the_tested_prompt(self):
         self.assertEqual(sha256(ROOT / "prompt" / "system-prompt.txt"), TESTED_PROMPT_SHA256)
+
+    def test_the_reference_prompt_is_byte_for_byte_the_full_gepa_prompt(self):
+        path = ROOT / "prompt" / "full-prompt-v1.txt"
+        self.assertEqual(sha256(path), FULL_PROMPT_SHA256)
+        self.assertEqual(len(path.read_text(encoding="utf-8").split()), 7030)
+
+    def test_the_skill_does_not_ship_the_full_prompt(self):
+        shipped = {sha256(f) for f in SKILL_DIR.rglob("*") if f.is_file()}
+        self.assertNotIn(FULL_PROMPT_SHA256, shipped)
 
 
 class TestSkillLayout(unittest.TestCase):

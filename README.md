@@ -63,6 +63,10 @@ and upload the zip.
 **Any model, through an API:** use [prompt/system-prompt.txt](prompt/system-prompt.txt) as the system prompt
 and send `Claim: <your claim>` as the user message. The prompt asks for a JSON object with the six fields above.
 
+**For reference only:** [prompt/full-prompt-v1.txt](prompt/full-prompt-v1.txt) is the full 7,030-word prompt
+that GEPA produced before compression ("v1" below). It contains material copied from its tuning claims. The
+skill does not use it.
+
 ## How it was made
 
 1. **An eval for faithfulness.** A reader model sees only the hypothesis. It must pick which version of the
